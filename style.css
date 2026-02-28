@@ -1,0 +1,189 @@
+:root {
+    --bg-color: #0f172a;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-work: #ef4444; /* Red for work */
+    --accent-break: #3b82f6; /* Blue for break */
+    --accent-glow: rgba(239, 68, 68, 0.5);
+    
+    --btn-primary: #ef4444;
+    --btn-primary-hover: #dc2626;
+    --btn-secondary: #334155;
+    --btn-secondary-hover: #475569;
+}
+
+body.break-mode {
+    --accent-glow: rgba(59, 130, 246, 0.5);
+    --btn-primary: #3b82f6;
+    --btn-primary-hover: #2563eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(239, 68, 68, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.05), transparent 25%);
+    transition: background-image 0.5s ease;
+}
+
+body.break-mode {
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.1), transparent 25%);
+}
+
+.container {
+    padding: 2rem;
+    width: 100%;
+    max-width: 450px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+    transition: box-shadow 0.5s ease;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.mode-switch {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    border-radius: 100px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+    color: var(--text-primary);
+}
+
+.mode-btn.active {
+    background: var(--text-primary);
+    color: var(--bg-color);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.timer-display {
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 40px var(--accent-glow);
+    transition: text-shadow 0.5s ease;
+}
+
+.colon {
+    margin: 0 0.5rem;
+    opacity: 0.8;
+    animation: blink 1s step-start infinite;
+}
+
+.timer-display.paused .colon {
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.control-btn {
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn.primary {
+    background: var(--btn-primary);
+    color: white;
+    box-shadow: 0 4px 15px var(--accent-glow);
+    flex-grow: 1;
+}
+
+.control-btn.primary:hover {
+    background: var(--btn-primary-hover);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.control-btn.secondary {
+    background: var(--btn-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.control-btn.secondary:hover {
+    background: var(--btn-secondary-hover);
+}
+
+.control-btn.ghost {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.control-btn.ghost:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}

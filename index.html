@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="glass-panel">
+            <h1 class="title">Pomodoro Timer</h1>
+            
+            <div class="mode-switch">
+                <button id="work-btn" class="mode-btn active">作業 (25分)</button>
+                <button id="break-btn" class="mode-btn">休憩 (5分)</button>
+            </div>
+
+            <div class="timer-display">
+                <span id="minutes">25</span><span class="colon">:</span><span id="seconds">00</span>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" class="control-btn primary">スタート</button>
+                <button id="pause-btn" class="control-btn secondary">一時停止</button>
+                <button id="reset-btn" class="control-btn ghost">リセット</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
